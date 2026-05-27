@@ -1,0 +1,19 @@
+<%- include("partials/header.ejs") %>
+    <main>
+        <form class="contact-form" method="POST" action="/contacts">
+            <input name="name" placeholder="Full name">
+            <input name="email" type="email" placeholder="Email">
+            <input name="phone" type="tel" placeholder="Phone number">
+            <input name="company" placeholder="Your company">
+            <input name="notes" placeholder="Notes">
+            <select name="status">
+                <option value="lead">lead</option>
+                <option value="customer">customer</option>
+                <option value="churned">churned</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+
+
+    </main>
+<%- include("partials/footer.ejs") %>

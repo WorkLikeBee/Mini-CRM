@@ -1,0 +1,20 @@
+<%- include("partials/header.ejs") %>
+    <main>
+        <form class="contact-from" method="POST" action="/contacts/<%= data.id %>">
+            <input name="name" placeholder="Full name" value="<%= data.name %>">
+            <input name="email" type="email" placeholder="Email" value="<%= data.email %>">
+            <input name="phone" type="tel" placeholder="Phone number" value="<%= data.phone %>">
+            <input name="company" placeholder="Your company" value="<%= data.company %>">
+            <input name="notes" placeholder="Notes" value="<%= data.notes %>">
+            <select name="status">
+                <option value="lead" <%=data.status==='lead' ? 'selected' : '' %>>lead</option>
+                <option value="customer" <%=data.status==='customer' ? 'selected' : '' %>>customer</option>
+                <option value="churned" <%=data.status==='churned' ? 'selected' : '' %>>churned</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+
+    </main>
+    <%- include("partials/footer.ejs") %>

@@ -1,0 +1,35 @@
+<%- include("partials/header.ejs") %>
+    <main>
+
+        <div class="search-bar">
+            <form method="GET" action="/">
+                <input placeholder="Search" name="search">
+                <button type="submit">Search</button>
+            </form>
+            <a href="/contacts/new" class="add-btn">Add new</a>
+        </div>
+
+        <p>
+            <%= counter %> contacts
+        </p>
+
+        <div>
+            <% if (data.length===0) { %>
+                <p>No contacts found.</p>
+            <% } else { %>
+                <% data.forEach(element => { %>
+                    <div class="contact-card">
+                        <a href="/contacts/<%=element.id%>">
+                            <%= element.name %>
+                        </a>
+                        <span class="badge badge-<%= element.status %>">
+                            <%=element.status%>
+                        </span>
+                    </div>
+                <% }) %>
+            <% } %>
+
+        </div>
+        
+    </main>
+<%- include("partials/footer.ejs") %>

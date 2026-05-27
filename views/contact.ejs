@@ -1,0 +1,21 @@
+<%- include("partials/header.ejs") %>
+    <main>
+        <a class="back-link" href="/">← Back</a>
+        <div class="contact-detail">
+            <h1><%= data.name %></h1>
+            <h3><%= data.email %></h3>
+            <h3><%= data.company %></h3>
+            <h3><%= data.phone %></h3>
+            <h3><%= data.notes %></h3>
+            <h3>Added: <%= new Date(data.created_at).toLocaleDateString() %>
+            </h3>
+            <span class="badge badge-<%= data.status %>"><%= data.status %></span>
+        </div>
+        <div class="actions">
+            <a class="edit-btn" href="/contacts/<%= data.id %>/edit">Edit</a>
+            <form method="POST" action="/contacts/<%= data.id %>/delete">
+                <button type="submit">DELETE</button>
+            </form>
+        </div>
+    </main>
+<%- include("partials/footer.ejs") %>
